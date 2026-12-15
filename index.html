@@ -164,7 +164,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = t => Math.max(0, Math.min(1, t));
 
-  const N = 96, V0 = .02, V1 = .92;           // video plays between these scroll points
+  const N = 192, V0 = .02, V1 = .92;           // video plays between these scroll points
   const frames = [];
   let shown = -1;
   const src = i => `kuvat/kierto/${String(i).padStart(3, '0')}.webp`;
@@ -179,7 +179,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   };
   const load = i => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { res(); req(); }; im.src = src(i); frames[i] = im; });
   // first and last frame first, then the rest in order
-  load(0).then(() => load(N - 1)).then(async () => { for (let i = 1; i < N - 1; i += 6) await Promise.all(Array.from({length: 6}, (_, j) => i + j < N - 1 ? load(i + j) : 0)); });
+  load(0).then(() => load(N - 1)).then(async () => { for (let i = 1; i < N - 1; i += 8) await Promise.all(Array.from({length: 8}, (_, j) => i + j < N - 1 ? load(i + j) : 0)); });
 
   let ticking = false;
   const draw = () => {
