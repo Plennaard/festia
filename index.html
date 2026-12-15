@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Festia Eyewear</title>
-<meta name="claude:search" content="Esittelysivu Festia Eyewear -aurinkolasibrändille, joka julkaistaan keväällä 2027. Täysin musta, minimalistinen sivu hehkuvalla valkoisella tekstillä. Kun sivua vieritetään, aurinkolasien tuotekuva vaihtuu mustasta savunharmaaksi ja lopuksi henkilökuvaan, jossa lasit ovat päässä. Lopussa voi liittyä sähköpostilistalle ja seurata Instagramia. Coming soon -sivu, landing page.">
+<meta name="claude:search" content="Esittelysivu Festia Eyewear -aurinkolasibrändille, joka julkaistaan keväällä 2027. Täysin musta, minimalistinen sivu hehkuvalla valkoisella tekstillä. Kun sivua vieritetään, aurinkolasien tuotekuva vaihtuu mustasta savunharmaaksi ja lopuksi videoksi, jossa mies laittaa lasit päähänsä ja taustalle nousee FESTIA-teksti. Lopussa voi liittyä sähköpostilistalle ja seurata Instagramia. Coming soon -sivu, landing page.">
 <meta name="description" content="Festia Eyewear: paksut, kulmikkaat unisex-aurinkolasit. Saapuu keväällä 2027. Liity listalle ja kuule ensimmäisenä.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bodoni+Moda:opsz,wght@6..96,400..600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#000;--bg2:#000;--ink:#fff;--mut:#c9c9c9;--line:transparent;--glow:0 0 14px rgba(255,255,255,.45),0 0 2px rgba(255,255,255,.6)}
 *{box-sizing:border-box;min-width:0}
@@ -28,7 +28,7 @@ nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pill svg{width:18px;height:18px}
 
 /* scroll scene */
-.scene{height:320vh;position:relative}
+.scene{height:520vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,4vw,48px);padding-top:76px;padding-bottom:24px}
 .copy{position:relative;min-height:15em}
 .cap{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s}
@@ -40,7 +40,9 @@ h2{font-weight:900;font-stretch:115%;font-size:clamp(30px,4.2vw,52px);line-heigh
 .hint{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px}
 .hint i{width:1.5px;height:34px;background:var(--mut);display:block}
 .art{height:100%;position:relative;display:grid;place-items:center}
-#me{width:min(100%,520px);max-height:84svh;object-fit:contain;opacity:0;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.art{container-type:size}
+#vid{grid-area:1/1;position:relative;height:min(100cqh,86svh);width:auto;aspect-ratio:9/16;max-width:100%;opacity:0;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 38%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 38%,#000 62%,transparent 100%)}
+#word{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);font:500 min(15cqw,12cqh)/1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.5em;margin-right:-.5em;color:#fff;white-space:nowrap;opacity:0;text-shadow:0 0 24px rgba(255,255,255,.35)}
 .art img{grid-area:1/1;position:relative;width:min(92%,640px);height:auto;will-change:transform,opacity}
 #g2{opacity:0}
 .photo{font-size:14px;color:var(--mut);margin:10px 0 0}
@@ -97,20 +99,20 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="scene" id="scene">
   <div class="stage pad">
     <div class="copy">
-      <div class="cap on" data-from="0" data-to=".18">
+      <div class="cap on" data-from="0" data-to=".12">
         <h1>Festia Eyewear</h1>
         <p class="lead">Paksut, kulmikkaat aurinkolasit kaikille. Saapuu keväällä 2027.</p>
         <div class="hint"><i></i>Vieritä alas</div>
       </div>
-      <div class="cap" data-from=".15" data-to=".38">
+      <div class="cap" data-from=".12" data-to=".24">
         <h2>Paksu asetaatti</h2>
         <p>Kiiltävän musta, paksu kehys ja leveät sangat. Tuntuu kädessä ja näkyy kasvoilla.</p>
       </div>
-      <div class="cap" data-from=".38" data-to=".62">
+      <div class="cap" data-from=".24" data-to=".36">
         <h2>Savunharmaa</h2>
         <p>Läpikuultava harmaa asetaatti, sama kulmikas linja. Unisex, eli sama malli sopii kaikille.</p>
       </div>
-      <div class="cap" data-from=".62" data-to="1.01">
+      <div class="cap" data-from=".8" data-to="1.01">
         <h2>Kevät 2027</h2>
         <p>Ensimmäinen erä on pieni. Listalla olevat kuulevat julkaisusta ensimmäisinä.</p>
       </div>
@@ -119,7 +121,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="art">
       <img id="g1" src="kuvat/musta.webp" width="923" height="358" alt="Festia-aurinkolasit, musta paksu asetaattikehys">
       <img id="g2" src="kuvat/savunharmaa.webp" width="900" height="369" alt="Festia-aurinkolasit, savunharmaa läpikuultava asetaattikehys">
-      <img id="me" src="kuvat/lenni-harmaat.webp" width="864" height="1152" alt="Mies savunharmaissa Festia-laseissa">
+      <div id="word" aria-hidden="true">FESTIA</div>
+      <canvas id="vid" width="540" height="960" role="img" aria-label="Mies laittaa savunharmaat Festia-lasit päähänsä"></canvas>
     </div>
   </div>
 </section>
@@ -167,15 +170,35 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   document.getElementById('sw').innerHTML = tones.map(([n, src]) =>
     `<div><span class="ph"><img src="${src}" alt="" loading="lazy"></span>${n}</div>`).join('');
 
-  // scroll scene: the glasses turn a little, grow, and change from black to smoke grey
+  // scroll scene: product photos (black -> grey), then the video of putting the glasses on,
+  // scrubbed frame by frame with the scroll, while FESTIA rises behind
   const scene = document.getElementById('scene');
   const g1 = document.getElementById('g1');
   const g2 = document.getElementById('g2');
-  const me = document.getElementById('me');
+  const cv = document.getElementById('vid');
+  const ctx = cv.getContext('2d');
+  const word = document.getElementById('word');
   const caps = [...document.querySelectorAll('.cap')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = t => Math.max(0, Math.min(1, t));
   const ease = t => t < .5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2;
+
+  const N = 120, V0 = .34, V1 = .9;           // video plays between these scroll points
+  const frames = [];
+  let shown = -1;
+  const src = i => `kuvat/video/${String(i).padStart(3, '0')}.webp`;
+  const paint = i => {
+    for (let k = i; k >= 0; k--) {           // nearest frame already loaded
+      const im = frames[k];
+      if (im && im.complete && im.naturalWidth) {
+        if (k !== shown) { ctx.clearRect(0, 0, 540, 960); ctx.drawImage(im, 0, 0, 540, 960); shown = k; }
+        return;
+      }
+    }
+  };
+  const load = i => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { res(); req(); }; im.src = src(i); frames[i] = im; });
+  // first and last frame first, then the rest in order
+  load(0).then(() => load(N - 1)).then(async () => { for (let i = 1; i < N - 1; i += 6) await Promise.all(Array.from({length: 6}, (_, j) => i + j < N - 1 ? load(i + j) : 0)); });
 
   let ticking = false;
   const draw = () => {
@@ -183,15 +206,24 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const r = scene.getBoundingClientRect();
     const p = clamp(-r.top / (r.height - innerHeight));
     const m = still.matches ? 0 : 1;
-    const t = ease(p);
+    // product photos
+    const t = ease(clamp(p / .34));
     const tf = `translate(${m * (1 - t) * 6}%, ${m * (t - .5) * -6}%) rotate(${m * (-6 + 6 * t)}deg) scale(${1 + m * .1 * t})`;
-    const x = clamp((p - .3) / .15);   // black -> grey
-    const y = clamp((p - .55) / .17);  // product -> person wearing it
+    const x = clamp((p - .12) / .12);          // black -> grey
+    const y = clamp((p - .28) / .08);          // products -> video
     g1.style.transform = g2.style.transform = tf;
     g1.style.opacity = (1 - x) * (1 - y);
     g2.style.opacity = x * (1 - y);
-    me.style.opacity = y;
-    me.style.transform = `scale(${1.06 - .06 * y * m})`;
+    cv.style.opacity = y;
+    // video frame
+    const v = clamp((p - V0) / (V1 - V0));
+    paint(Math.round((still.matches ? (p > V0 ? 1 : 0) : v) * (N - 1)));
+    // FESTIA rises behind as the glasses go on (about frames 45-85)
+    const w = clamp((v - .38) / .32);
+    word.style.opacity = w;
+    const ls = .55 - .3 * w * m;
+    word.style.letterSpacing = `${ls}em`;
+    word.style.marginRight = `-${ls}em`;
     caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.from && p < +c.dataset.to));
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
