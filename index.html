@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Festia Eyewear</title>
-<meta name="claude:search" content="Esittelysivu Festia Eyewear -aurinkolasibrändille, joka julkaistaan keväällä 2027. Täysin musta, minimalistinen sivu hehkuvalla valkoisella tekstillä. Kun sivua vieritetään, videolla mies laittaa lasit päähänsä ja taustalle nousee FESTIA-teksti. Lopussa voi liittyä sähköpostilistalle ja seurata Instagramia. Coming soon -sivu, landing page.">
+<meta name="claude:search" content="Esittelysivu Festia Eyewear -aurinkolasibrändille, joka julkaistaan keväällä 2027. Täysin musta, minimalistinen sivu hehkuvalla valkoisella tekstillä. Kun sivua vieritetään, kolme aurinkolasimallia pyörii ympäri ja yläpuolelle nousee FESTIA-teksti. Lopussa voi liittyä sähköpostilistalle ja seurata Instagramia. Coming soon -sivu, landing page.">
 <meta name="description" content="Festia Eyewear: paksut, kulmikkaat unisex-aurinkolasit. Saapuu keväällä 2027. Liity listalle ja kuule ensimmäisenä.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +30,8 @@ nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
 /* scroll scene: one big video of the person, FESTIA behind */
 .scene{height:420vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#vid{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:80%;width:auto;aspect-ratio:9/16;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
-#word{position:absolute;left:0;right:0;top:18%;transform:translateY(-50%);display:flex;justify-content:center;font:700 min(15vw,14svh)/1 'Bodoni Moda',Didot,'Times New Roman',serif;font-variation-settings:'opsz' 11;color:#fff;opacity:0;text-shadow:0 0 22px rgba(255,255,255,.55),0 0 4px rgba(255,255,255,.7);pointer-events:none}
+#vid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,1500px);height:auto;aspect-ratio:1220/185;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#word{position:absolute;left:0;right:0;top:27%;transform:translateY(-50%);display:flex;justify-content:center;font:700 min(15vw,14svh)/1 'Bodoni Moda',Didot,'Times New Roman',serif;font-variation-settings:'opsz' 11;color:#fff;opacity:0;text-shadow:0 0 22px rgba(255,255,255,.55),0 0 4px rgba(255,255,255,.7);pointer-events:none}
 #word span{letter-spacing:.16em}
 #word span:last-child{margin-right:-.16em}
 .copy{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(20px,6svh,64px);z-index:2;max-width:560px}
@@ -93,7 +93,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="scene" id="scene">
   <div class="stage">
     <div id="word" aria-hidden="true"><span>FES</span><span>TIA</span></div>
-    <canvas id="vid" width="540" height="960" role="img" aria-label="Mies laittaa savunharmaat Festia-lasit päähänsä"></canvas>
+    <canvas id="vid" width="1220" height="185" role="img" aria-label="Kolme Festia-aurinkolasimallia, musta, savunharmaa ja läpinäkyvä, pyörivät mustaa taustaa vasten"></canvas>
     <div class="copy">
       <div class="cap on" data-from="0" data-to=".22">
         <h1>Festia Eyewear</h1>
@@ -151,8 +151,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   document.getElementById('sw').innerHTML = tones.map(([n, src]) =>
     `<div><span class="ph"><img src="${src}" alt="" loading="lazy"></span>${n}</div>`).join('');
 
-  // scroll scene: the video of putting the glasses on, scrubbed frame by frame
-  // with the scroll, while FESTIA rises behind
+  // scroll scene: the three frames turning around, scrubbed frame by frame
+  // with the scroll, while FESTIA fades in above
   const scene = document.getElementById('scene');
   const cv = document.getElementById('vid');
   const ctx = cv.getContext('2d');
@@ -161,15 +161,15 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = t => Math.max(0, Math.min(1, t));
 
-  const N = 120, V0 = .04, V1 = .86;           // video plays between these scroll points
+  const N = 96, V0 = .02, V1 = .92;           // video plays between these scroll points
   const frames = [];
   let shown = -1;
-  const src = i => `kuvat/video/${String(i).padStart(3, '0')}.webp`;
+  const src = i => `kuvat/kierto/${String(i).padStart(3, '0')}.webp`;
   const paint = i => {
     for (let k = i; k >= 0; k--) {           // nearest frame already loaded
       const im = frames[k];
       if (im && im.complete && im.naturalWidth) {
-        if (k !== shown) { ctx.clearRect(0, 0, 540, 960); ctx.drawImage(im, 0, 0, 540, 960); shown = k; }
+        if (k !== shown) { ctx.clearRect(0, 0, 1220, 185); ctx.drawImage(im, 0, 0, 1220, 185); shown = k; }
         return;
       }
     }
@@ -188,7 +188,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const v = clamp((p - V0) / (V1 - V0));
     paint(Math.round((still.matches ? (p > V0 ? 1 : 0) : v) * (N - 1)));
     // FESTIA rises behind as the glasses go on (about frames 45-85)
-    const w = clamp((v - .4) / .25);
+    const w = clamp((v - .05) / .25);
     word.style.opacity = w;
     word.style.transform = `translateY(-50%) scale(${1.08 - .08 * w * m})`;
     caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.from && p < +c.dataset.to));
