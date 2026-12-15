@@ -27,9 +27,12 @@ nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .mark img{height:24px;width:auto;display:block;filter:drop-shadow(0 0 8px rgba(255,255,255,.4))}
 .mark small{font:400 13px Manrope,sans-serif;letter-spacing:.2em;margin-left:10px;color:var(--mut);text-transform:uppercase}
 .links{display:flex;gap:8px;flex:none}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:transparent;color:var(--ink)}
-.pill.solid{background:var(--ink);color:var(--bg)}
-.pill svg{width:18px;height:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.55);border-radius:0;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:transparent;color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.pill:hover{border-color:#fff}
+.pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 0 14px rgba(255,255,255,.25)}
+.pill.solid:hover{background:transparent;color:var(--ink)}
+.pill svg{width:15px;height:15px}
+.pill:not(.solid) span{text-transform:none;letter-spacing:.06em;font-size:13px}
 
 /* scroll scene: one big video of the person, FESTIA behind */
 .scene{height:420vh;position:relative}
