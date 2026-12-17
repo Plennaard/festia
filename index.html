@@ -37,8 +37,8 @@ h2{font:600 clamp(28px,4vw,48px)/1.08 Cinzel,serif;margin:0 0 14px;letter-spacin
 /* scroll scene: one big video of the person, FESTIA behind */
 .scene{height:420vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#vid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,1600px);height:auto;aspect-ratio:2440/500;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-#word{position:absolute;z-index:1;left:0;right:0;top:27%;transform:translateY(-50%);display:flex;justify-content:center;opacity:0;pointer-events:none}
+#vid{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:min(100vw,1700px);height:auto;aspect-ratio:1888/480;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#word{position:absolute;z-index:1;left:0;right:0;top:25%;transform:translateY(-50%);display:flex;justify-content:center;opacity:0;pointer-events:none}
 #word img{height:min(13vw,15svh);width:auto;filter:drop-shadow(0 0 12px rgba(255,255,255,.45))}
 .copy{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(20px,6svh,64px);z-index:2;max-width:560px}
 .copy .cap{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s}
@@ -117,7 +117,7 @@ footer .base{font-size:12px}
 <section class="scene" id="scene">
   <div class="stage">
     <div id="word" aria-hidden="true"><img src="logo.svg" alt=""></div>
-    <canvas id="vid" width="2440" height="500" role="img" aria-label="Kolme Festia-aurinkolasimallia, musta, savunharmaa ja läpinäkyvä, pyörivät mustaa taustaa vasten"></canvas>
+    <canvas id="vid" width="1888" height="480" role="img" aria-label="Kolme Festia-aurinkolasimallia, musta, savunharmaa ja läpinäkyvä, pyörivät mustaa taustaa vasten"></canvas>
     <div class="copy">
       <div class="cap on" data-from="0" data-to=".22">
         <h1>Festia Eyewear</h1>
@@ -210,23 +210,8 @@ footer .base{font-size:12px}
       }
     }
   };
-  // the frame, plus a faint mirror image below it, like glass on a black floor
-  const W = 2440, H = 370, FLOOR = 322, CH = 500;
-  const drawFrame = im => {
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, CH);
-    ctx.drawImage(im, 0, 0, W, H);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(0, FLOOR, W, CH - FLOOR); ctx.clip();
-    ctx.fillStyle = '#000'; ctx.fillRect(0, FLOOR, W, CH - FLOOR);
-    ctx.globalAlpha = .22;
-    ctx.translate(0, 2 * FLOOR); ctx.scale(1, -1);
-    ctx.drawImage(im, 0, 0, W, H);
-    ctx.restore();
-    const g = ctx.createLinearGradient(0, FLOOR, 0, CH);
-    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
-    ctx.fillStyle = g; ctx.fillRect(0, FLOOR, W, CH - FLOOR);
-  };
+  // the video already has its own floor reflection
+  const drawFrame = im => { ctx.clearRect(0, 0, 1888, 480); ctx.drawImage(im, 0, 0, 1888, 480); };
   const narrow = matchMedia('(max-width: 700px)');
   const load = i => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { res(); req(); }; im.src = src(i); frames[i] = im; });
   // first and last frame first, then the rest in order
